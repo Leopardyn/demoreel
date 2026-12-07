@@ -2,18 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Leonard Lyra — Video Editor</title>
-<meta name="description" content="Video editor portfolio — documentary, marketing, gameplay and science & technology work.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>▶</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Leo.Lyra | Senior Video Editor &amp; AI-Native Post-Production (MCP)</title>
+<meta name="description" content="Leonardo Lira: Senior Video Editor &amp; AI-Native Post-Production Specialist with 8+ years of experience, former Editor-in-Chief leadership, and custom MCP workflows for global documentary, paid social, and tech brands.">
+<meta name="theme-color" content="#090A0C">
+<meta property="og:title" content="Leo.Lyra | Frenetic Pace. Dramatic Cuts. Engineered Story.">
+<meta property="og:description" content="8+ years cutting documentary, paid social ads, motion &amp; tech narratives, supercharged by editorial direction and custom MCP workflows.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://img.youtube.com/vi/hXjXUwRm4xw/maxresdefault.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23090A0C%22/><polygon points=%2234,24 78,50 34,76%22 fill=%22%23FF4D00%22/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2.3">
 </head>
 <body>
 
-<!-- frame corner markers, camera-framing style -->
+<!-- Subtle analog film grain + camera viewfinder corners -->
+<div class="film-grain" aria-hidden="true"></div>
 <div class="frame-marks" aria-hidden="true">
   <span class="fm fm-tl"></span>
   <span class="fm fm-tr"></span>
@@ -21,369 +27,343 @@
   <span class="fm fm-br"></span>
 </div>
 
-<header class="site-header">
-  <a href="#top" class="logo">Leo.Lyra<span class="logo-dot">●REC</span></a>
-  <nav class="nav">
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#contact"><b>Contact</b></a>
+<!-- Custom contextual cursor (desktop pointer devices only) -->
+<div class="cursor-badge" id="cursorBadge" aria-hidden="true">
+  <span class="cursor-badge-text" id="cursorBadgeText">▶ PLAY</span>
+</div>
+
+<!-- FLOATING HEADER (ZERO DIVIDING LINE) -->
+<header class="site-header" id="siteHeader">
+  <a href="#top" class="logo" aria-label="Leo.Lyra home">
+    <span class="logo-mark">LEO.LYRA</span>
+    <span class="logo-rec"><span class="rec-dot"></span>REC</span>
+  </a>
+
+  <nav class="nav" aria-label="Primary navigation">
+    <a href="#work" data-nav="work">Selected Cuts</a>
+    <a href="#lab" data-nav="lab">MCP Lab</a>
+    <a href="#about" data-nav="about">Story &amp; Credentials</a>
+    <a href="#contact" data-nav="contact">Hire</a>
   </nav>
+
   <div class="header-right">
-    <div class="tc-readout" id="tcReadout">00:00:00:00</div>
-   
+    <div class="tc-pill" title="24fps session / scroll timeline">
+      <span class="tc-label">TC</span>
+      <span class="tc-readout" id="tcReadout">00:00:00:00</span>
+    </div>
+    <button type="button" class="header-reel-btn" id="headerReelBtn">
+      <span class="header-reel-dot">▶</span> Reel
+    </button>
   </div>
 </header>
 
+<!-- MOBILE FLOATING BOTTOM DOCK -->
+<nav class="mobile-dock" aria-label="Mobile quick navigation">
+  <button type="button" class="dock-item dock-item--accent" id="mobileReelBtn">
+    <span class="dock-icon">▶</span>
+    <span>Reel</span>
+  </button>
+  <a href="#work" class="dock-item" data-nav="work">
+    <span class="dock-icon">⊞</span>
+    <span>Work</span>
+  </a>
+  <a href="#lab" class="dock-item" data-nav="lab">
+    <span class="dock-icon">◈</span>
+    <span>MCP Lab</span>
+  </a>
+  <a href="#about" class="dock-item" data-nav="about">
+    <span class="dock-icon">✦</span>
+    <span>Profile</span>
+  </a>
+  <a href="#contact" class="dock-item" data-nav="contact">
+    <span class="dock-icon">✉</span>
+    <span>Hire</span>
+  </a>
+</nav>
+
 <main id="top">
 
-  <!-- HERO -->
-  <section class="hero">
+  <!-- FULL-BLEED CINEMA SHOWREEL HERO -->
+  <section class="hero" id="heroSection" aria-labelledby="heroHeading">
     <div class="hero-video-wrap" aria-hidden="true">
+      <img
+        class="hero-poster"
+        src="https://img.youtube.com/vi/hXjXUwRm4xw/maxresdefault.jpg"
+        alt=""
+        fetchpriority="high">
       <iframe
         class="hero-video"
-        src="https://www.youtube.com/embed/hXjXUwRm4xw?autoplay=1&mute=1&loop=1&playlist=hXjXUwRm4xw&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1"
-        title="Background reel"
-        frameborder="0"
+        id="heroVideoFrame"
+        src="https://www.youtube.com/embed/hXjXUwRm4xw?autoplay=1&mute=1&loop=1&playlist=hXjXUwRm4xw&controls=0&rel=0&iv_load_policy=3&playsinline=1&enablejsapi=1&vq=hd1080"
+        title="Background showreel preview"
         allow="autoplay; encrypted-media"
-        allowfullscreen></iframe>
-      <div class="hero-video-overlay"></div>
+        tabindex="-1"></iframe>
+      <div class="hero-video-veil"></div>
     </div>
 
-    <div class="hero-meta hero-meta-left">SRC: BRAZIL → WORLD</div>
-    <div class="hero-meta hero-meta-right">ASPECT 2.39:1</div>
+    <div class="hero-inner">
+      <div class="hero-lower-grid">
+        <div class="hero-copy-block">
+          <div class="hero-hud-row">
+            <span class="hud-chip"><span class="rec-dot"></span>NOW PLAYING: SHOWREEL</span>
+            <span class="hud-chip hud-chip--mono">RIO (UTC-3) → GLOBAL</span>
+          </div>
 
-    <h1 class="hero-title">
-      Cinematic<br>
-      edits for a<br>
-      global audience.
-    </h1>
+          <h1 class="hero-title" id="heroHeading">
+            <span class="hero-line">FRENETIC PACE.</span>
+            <span class="hero-line hero-line--accent">DRAMATIC CUTS.</span>
+          </h1>
 
-    <p class="hero-sub">
-      I edit videos that keep people watching. Currently expanding my work
-      to international clients: documentary, marketing, gameplay and
-      science &amp; technology content, cut with rhythm and intent.
-    </p>
+          <p class="hero-sub">
+            8+ years cutting high-impact documentaries, paid social ads &amp; motion, supercharged by custom <strong>MCP + Python</strong> workflows.
+          </p>
+        </div>
 
-    <a href="#work" class="play-cta">
-      <span class="play-icon">▶</span>
-      Watch showreel
-    </a>
+        <div class="hero-reel-controls">
+          <button type="button" class="sound-pill-btn" id="heroSoundBtn" aria-pressed="false">
+            <span class="sound-eq" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+            <span id="heroSoundLabel">Unmute Reel</span>
+          </button>
 
-    <div class="hero-bottom-bar">
-      <div class="scrub-track"><div class="scrub-fill"></div></div>
+          <button type="button" class="liquid-btn" id="heroPlayReel" data-cursor="▶ REEL">
+            <span class="liquid-btn-icon">▶</span>
+            <span class="liquid-btn-label">Cinema Player</span>
+          </button>
+
+          <button type="button" class="focus-reel-btn" id="heroFocusBtn" aria-pressed="false" title="Dim text overlay to watch clean showreel">
+            <span>Clean View</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Slim NLE Scrubber tucked at very bottom edge -->
+      <div class="hero-timeline" aria-label="Interactive reel chapter scrubber">
+        <div class="scrub-track" id="heroScrubTrack" role="progressbar" aria-label="Loop playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="22">
+          <div class="scrub-fill" id="heroScrubFill"></div>
+          <div class="scrub-playhead" id="heroScrubHead"></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- WORK -->
-  <section class="work" id="work">
-    <div class="section-head">
-      <h2>Selected work</h2>
-      <p class="section-note">A media bin of recent projects, sorted by track.</p>
+  <!-- HIGH-VELOCITY KINETIC TICKER -->
+  <div class="ticker-strip" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <div class="ticker-group">
+        <span>8+ YEARS POST-PRODUCTION</span><span class="ticker-sep">◆</span>
+        <span>FORMER EDITOR-IN-CHIEF</span><span class="ticker-sep">◆</span>
+        <span>MCP-ACCELERATED WORKFLOW</span><span class="ticker-sep">◆</span>
+        <span>PROGRAMMATIC MOTION &amp; AI ADS</span><span class="ticker-sep">◆</span>
+        <span>16:9 CINEMA &amp; 9:16 PERFORMANCE</span><span class="ticker-sep">◆</span>
+        <span>PREMIERE PRO · AFTER EFFECTS · DAVINCI RESOLVE · PYTHON</span><span class="ticker-sep">◆</span>
+      </div>
+      <div class="ticker-group" aria-hidden="true">
+        <span>8+ YEARS POST-PRODUCTION</span><span class="ticker-sep">◆</span>
+        <span>FORMER EDITOR-IN-CHIEF</span><span class="ticker-sep">◆</span>
+        <span>MCP-ACCELERATED WORKFLOW</span><span class="ticker-sep">◆</span>
+        <span>PROGRAMMATIC MOTION &amp; AI ADS</span><span class="ticker-sep">◆</span>
+        <span>16:9 CINEMA &amp; 9:16 PERFORMANCE</span><span class="ticker-sep">◆</span>
+        <span>PREMIERE PRO · AFTER EFFECTS · DAVINCI RESOLVE · PYTHON</span><span class="ticker-sep">◆</span>
+      </div>
     </div>
-
-    <div class="filters" role="tablist" aria-label="Filter projects by category">
-      <button class="filter-btn is-active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="ai" data-preview="https://img.youtube.com/vi/SLZeExif9Dc/hqdefault.jpg">AI</button>
-      <button class="filter-btn" data-filter="documentary" data-preview="https://img.youtube.com/vi/hXjXUwRm4xw/hqdefault.jpg">Documentary</button>
-      <button class="filter-btn" data-filter="marketing" data-preview="https://img.youtube.com/vi/1mKxiSJtHhI/hqdefault.jpg">Marketing &amp; Ads</button>
-      <button class="filter-btn" data-filter="gameplay" data-preview="https://img.youtube.com/vi/IsxOoKV0YHo/hqdefault.jpg">Gameplay</button>
-      <button class="filter-btn" data-filter="scitech" data-preview="https://img.youtube.com/vi/O2ckYTkuYi8/hqdefault.jpg">Science &amp; Tech</button>
-      <button class="filter-btn" data-filter="music" data-preview="https://img.youtube.com/vi/jUoSd_fJjgg/hqdefault.jpg">Music &amp; Motion</button>
-      <button class="filter-btn" data-filter="ugc" data-preview="https://img.youtube.com/vi/qmRXAgpmxKs/hqdefault.jpg">UGC</button>
-    </div>
-
-    <div class="filter-preview" id="filterPreview" aria-hidden="true">
-      <img id="filterPreviewImg" src="" alt="">
-    </div>
-
-    <div class="bin" id="bin">
-
-      <a class="clip" data-cat="documentary" href="https://youtu.be/hXjXUwRm4xw" target="_blank" rel="noopener">
-        <div class="clip-thumb">
-          <img src="https://img.youtube.com/vi/hXjXUwRm4xw/hqdefault.jpg" alt="Documentary demo reel thumbnail" loading="lazy">
-          <span class="clip-play">▶</span>
-        </div>
-        <div class="clip-meta">
-          <h3>Documentary Demo Reel</h3>
-          <p>Showreel · Documentary editing</p>
-          <span class="clip-tag">Documentary</span>
-        </div>
-      </a>
-
-      <a class="clip" data-cat="documentary" href="https://youtu.be/Prpz-odCCyE" target="_blank" rel="noopener">
-        <div class="clip-thumb">
-          <img src="https://img.youtube.com/vi/Prpz-odCCyE/hqdefault.jpg" alt="Documentary feature thumbnail" loading="lazy">
-          <span class="clip-play">▶</span>
-        </div>
-        <div class="clip-meta">
-          <h3>Documentary Feature I</h3>
-          <p>Full-length documentary</p>
-          <span class="clip-tag">Documentary</span>
-        </div>
-      </a>
-
-      <a class="clip" data-cat="documentary" href="https://youtu.be/FNoXfL6XO0E" target="_blank" rel="noopener">
-        <div class="clip-thumb">
-          <img src="https://img.youtube.com/vi/FNoXfL6XO0E/hqdefault.jpg" alt="Documentary feature thumbnail" loading="lazy">
-          <span class="clip-play">▶</span>
-        </div>
-        <div class="clip-meta">
-          <h3>Documentary Feature II</h3>
-          <p>Full-length documentary</p>
-          <span class="clip-tag">Documentary</span>
-        </div>
-      </a>
-
-      <a class="clip" data-cat="documentary" href="https://youtu.be/ndMjfBrrE9M" target="_blank" rel="noopener">
-        <div class="clip-thumb">
-          <img src="https://img.youtube.com/vi/ndMjfBrrE9M/hqdefault.jpg" alt="Documentary feature thumbnail" loading="lazy">
-          <span class="clip-play">▶</span>
-        </div>
-        <div class="clip-meta">
-          <h3>Documentary Feature III</h3>
-          <p>Full-length documentary</p>
-          <span class="clip-tag">Documentary</span>
-        </div>
-      </a>
-
-      <a class="clip" data-cat="documentary" href="https://youtu.be/zbANkXpy7vM" target="_blank" rel="noopener">
-        <div class="clip-thumb">
-          <img src="https://img.youtube.com/vi/zbANkXpy7vM/hqdefault.jpg" alt="Documentary feature thumbnail" loading="lazy">
-          <span class="clip-play">▶</span>
-        </div>
-        <div class="clip-meta">
-          <h3>Documentary Feature IV</h3>
-          <p>Full-length documentary</p>
-          <span class="clip-tag">Documentary</span>
-        </div>
-      </a>
-
-      <a class="clip" data-cat="marketing" href="https://youtube.com/shorts/1mKxiSJtHhI" target="_blank" rel="noopener">
-        <div class="clip-thumb">
-          <img src="https://img.youtube.com/vi/1mKxiSJtHhI/hqdefault.jpg" alt="Ad campaign thumbnail" loading="lazy">
-          <span class="clip-play">▶</span>
-        </div>
-        <div class="clip-meta">
-          <h3>Ad Campaign</h3>
-          <p>Paid social Ad: Sophistication</p>
-          <span class="clip-tag">Marketing &amp; Ads</span>
-        </div>
-      </a>
-
-      <a class="clip" data-cat="marketing" href="https://youtube.com/shorts/LiyJ20jHyTE" target="_blank" rel="noopener">
-        <div class="clip-thumb">
-          <img src="https://img.youtube.com/vi/LiyJ20jHyTE/hqdefault.jpg" alt="Ad for Gen Z thumbnail" loading="lazy">
-          <span class="clip-play">▶</span>
-        </div>
-        <div class="clip-meta">
-          <h3>Ad for Gen Z</h3>
-          <p>Paid social ad</p>
-          <span class="clip-tag">Marketing &amp; Ads</span>
-        </div>
-      </a>
-
-      <a class="clip" data-cat="marketing" href="https://youtube.com/shorts/uza8jN7gAoM" target="_blank" rel="noopener">
-        <div class="clip-thumb">
-          <img src="https://img.youtube.com/vi/uza8jN7gAoM/hqdefault.jpg" alt="Military prep ad thumbnail" loading="lazy">
-          <span class="clip-play">▶</span>
-        </div>
-        <div class="clip-meta">
-          <h3>Ad for Gen Z - 2</h3>
-          <p>Paid social ad</p>
-          <span class="clip-tag">Marketing &amp; Ads</span>
-        </div>
-      </a>
-
-      <a class="clip" data-cat="marketing" href="https://youtube.com/shorts/RnOGdIVGkws" target="_blank" rel="noopener">
-        <div class="clip-thumb">
-          <img src="https://img.youtube.com/vi/RnOGdIVGkws/hqdefault.jpg" alt="Ad for Gen Z, second edit, thumbnail" loading="lazy">
-          <span class="clip-play">▶</span>
-        </div>
-        <div class="clip-meta">
-          <h3>Military Prep Ad</h3>
-          <p>Paid social ad</p>
-          <span class="clip-tag">Marketing &amp; Ads</span>
-        </div>
-      </a>
-      
-
-      <a class="clip" data-cat="marketing" href="https://youtube.com/shorts/RUXY_3CV4_c" target="_blank" rel="noopener">
-  <div class="clip-thumb">
-    <img src="https://img.youtube.com/vi/RUXY_3CV4_c/hqdefault.jpg" alt="Ad with motion design thumbnail" loading="lazy">
-    <span class="clip-play">▶</span>
   </div>
-  <div class="clip-meta">
-    <h3>Motion Design Ad I</h3>
-    <p>Paid social ad · Motion design</p>
-    <span class="clip-tag">Marketing &amp; Ads</span>
-  </div>
-</a>
 
-<a class="clip" data-cat="marketing" href="https://youtube.com/shorts/mpIFdNKdy6M" target="_blank" rel="noopener">
-  <div class="clip-thumb">
-    <img src="https://img.youtube.com/vi/mpIFdNKdy6M/hqdefault.jpg" alt="Ad with motion design thumbnail" loading="lazy">
-    <span class="clip-play">▶</span>
-  </div>
-  <div class="clip-meta">
-    <h3>Motion Design Ad II</h3>
-    <p>Paid social ad · Motion design</p>
-    <span class="clip-tag">Marketing &amp; Ads</span>
-  </div>
-</a>
-      
-      <a class="clip" data-cat="gameplay" href="https://youtu.be/IsxOoKV0YHo" target="_blank" rel="noopener">
-        <div class="clip-thumb">
-          <img src="https://img.youtube.com/vi/IsxOoKV0YHo/hqdefault.jpg" alt="Gameplay highlight reel thumbnail" loading="lazy">
-          <span class="clip-play">▶</span>
+  <!-- SELECTED WORK (IN-PAGE CINEMA MEDIA BIN) -->
+  <section class="work-section" id="work" aria-labelledby="workHeading">
+    <div class="section-shell">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">MEDIA BIN // IN-PAGE PLAYER</span>
+          <h2 id="workHeading">Selected Cuts</h2>
         </div>
-        <div class="clip-meta">
-          <h3>Gameplay Highlight Reel</h3>
-          <p>Montage · Fast-paced editing</p>
-          <span class="clip-tag">Gameplay</span>
+        <div class="work-head-controls">
+          <p class="section-note">Click any cut to launch the instant Director's Monitor, with zero tab redirects.</p>
+          <div class="aspect-switch" id="aspectSwitch" role="group" aria-label="Filter by aspect ratio">
+            <!-- Populated dynamically in script.js so empty combinations never appear -->
+          </div>
         </div>
-      </a>
+      </div>
 
+      <!-- Swipeable Category Filter Bar -->
+      <div class="filters-wrap">
+        <div class="filters" id="filterBar" role="tablist" aria-label="Filter projects by track">
+          <!-- Populated dynamically from projects.js with non-zero counts -->
+        </div>
+        <div class="filter-preview" id="filterPreview" aria-hidden="true">
+          <img id="filterPreviewImg" src="" alt="">
+          <span class="filter-preview-badge">TRACK PREVIEW</span>
+        </div>
+      </div>
 
-      <a class="clip" data-cat="scitech" href="https://youtube.com/watch?v=p4BT_vaoINE" target="_blank" rel="noopener">
-        <div class="clip-thumb">
-          <img src="https://img.youtube.com/vi/p4BT_vaoINE/hqdefault.jpg" alt="Science explainer thumbnail" loading="lazy">
-          <span class="clip-play">▶</span>
-        </div>
-        <div class="clip-meta">
-          <h3>Science Explainer</h3>
-          <p>Science explainer</p>
-          <span class="clip-tag">Science &amp; Tech</span>
-        </div>
-      </a>
-
-      <a class="clip" data-cat="music" href="https://youtube.com/shorts/jUoSd_fJjgg" target="_blank" rel="noopener">
-        <div class="clip-thumb">
-          <img src="https://img.youtube.com/vi/jUoSd_fJjgg/hqdefault.jpg" alt="Music video with motion design thumbnail" loading="lazy">
-          <span class="clip-play">▶</span>
-        </div>
-        <div class="clip-meta">
-          <h3>Music Video — Motion Design</h3>
-          <p>Short-form · Motion graphics</p>
-          <span class="clip-tag">Music &amp; Motion</span>
-        </div>
-      </a>
-
-      <a class="clip" data-cat="ai" href="https://youtube.com/shorts/SLZeExif9Dc" target="_blank" rel="noopener">
-        <div class="clip-thumb">
-          <img src="https://img.youtube.com/vi/SLZeExif9Dc/hqdefault.jpg" alt="AI-generated video thumbnail" loading="lazy">
-          <span class="clip-play">▶</span>
-        </div>
-        <div class="clip-meta">
-          <h3>AI Video</h3>
-          <p>Short-form · AI-generated</p>
-          <span class="clip-tag">AI</span>
-        </div>
-      </a>
-
-      <a class="clip" data-cat="ai ugc" href="https://youtube.com/shorts/qmRXAgpmxKs" target="_blank" rel="noopener">
-        <div class="clip-thumb">
-          <img src="https://img.youtube.com/vi/qmRXAgpmxKs/hqdefault.jpg" alt="AI and UGC video thumbnail" loading="lazy">
-          <span class="clip-play">▶</span>
-        </div>
-        <div class="clip-meta">
-          <h3>AI &amp; UGC Video</h3>
-          <p>Short-form · AI + UGC</p>
-          <span class="clip-tag">AI &amp; UGC</span>
-        </div>
-      </a>
-
- <!--     <a class="clip" data-cat="music" href="https://youtu.be/CEKTnawsfvU" target="_blank" rel="noopener">
-        <div class="clip-thumb">
-          <img src="https://img.youtube.com/vi/CEKTnawsfvU/hqdefault.jpg" alt="Music video thumbnail" loading="lazy">
-          <span class="clip-play">▶</span>
-        </div>
-        <div class="clip-meta">
-          <h3>Music Video</h3>
-          <p>Music video edit</p>
-          <span class="clip-tag">Music &amp; Motion</span>
-        </div>
-      </a>
-      -->
-
+      <!-- Dynamic Bento / Cinema Grid -->
+      <div class="bin" id="bin" aria-live="polite">
+        <noscript>
+          <p>Enable JavaScript to launch the interactive in-page video reel, or view Leo's work directly on <a href="https://youtu.be/hXjXUwRm4xw">YouTube</a>.</p>
+        </noscript>
+      </div>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="about" id="about">
-    <div class="about-text">
-      <h2>About</h2>
-      <p>
-        I cut for impact. My background is in editing across very different
-        worlds: long-form documentary, fast-turnaround ad campaigns, gameplay
-        content built for retention, and science communication that has to
-        stay accurate and still move. What ties it together is pacing: every
-        cut earns its place.
-      </p>
-      <p>
-        I'm based in Brazil and currently focused on taking that work
-        international, building relationships with clients and studios
-        outside Latin America, and adapting my storytelling to different
-        markets without losing the rhythm that makes it mine.
-      </p>
-      <p class="about-footnote">
-        10 years in audiovisual — 8 editing video, plus 2 earlier years designing in Photoshop.
-        <button type="button" class="gallery-link" id="openGallery">View early design work →</button>
-      </p>
-      <p>
-        Have a project in mind? → <a href="#contact" class="contact-link">Contact</a>
-      </p>
-
-
+  <!-- POLARITY SHIFT: THE MCP & AI POST-PRODUCTION LAB (GOOGLE LABS INSPIRED) -->
+  <section class="lab-section" id="lab" aria-labelledby="labHeading">
+    <div class="lab-bg-canvas" aria-hidden="true"></div>
+    <div class="lab-shapes" aria-hidden="true">
+      <span class="lab-shape lab-shape--sq"></span>
+      <span class="lab-shape lab-shape--hex"></span>
+      <span class="lab-shape lab-shape--pill"></span>
     </div>
-    <dl class="about-meta">
-      <div class="about-row">
-        <dt>Based in</dt>
-        <dd>Brazil — working with clients worldwide</dd>
-      </div>
-      <div class="about-row">
-        <dt>Focus</dt>
-        <dd>Documentary · Marketing &amp; Ads · Gameplay · Science &amp; Tech</dd>
-      </div>
-      <div class="about-row">
-        <dt>Style</dt>
-        <dd>Cinematic, high-contrast, fast-paced</dd>
-      </div>
-      <div class="about-row">
-        <dt>Status</dt>
-        <dd>Available for freelance &amp; remote projects</dd>
-      </div>
-    </dl>
-  </section>
 
-  <!-- SKILLS -->
-  <section class="skills">
-    <h2>Tools &amp; skills</h2>
-    <div class="skills-grid">
-      <span class="skill-tag">Premiere Pro</span>
-      <span class="skill-tag">After Effects</span>
-      <span class="skill-tag">DaVinci Resolve</span>
-      <span class="skill-tag">Color Grading</span>
-      <span class="skill-tag">Motion Graphics</span>
-      <span class="skill-tag">Sound Design</span>
-      <span class="skill-tag">Storytelling</span>
-      <span class="skill-tag">Pacing &amp; Rhythm</span>
-      <span class="skill-tag">Photoshop</span>
-      <span class="skill-tag">Multicam Editing</span>
+    <div class="section-shell lab-shell">
+      <div class="lab-header">
+        <span class="lab-eyebrow">THE WORKFLOW LAB // MCP × CODE × CINEMA</span>
+        <h2 class="lab-title" id="labHeading">
+          AI KILLS THE FRICTION.<br>
+          <span class="lab-title-accent">HUMAN OBSESSION</span><br>
+          BUILDS THE DRAMA.
+        </h2>
+        <p class="lab-lead">
+          Most editors drown in manual logging. Most AI content feels soulless.
+          By wiring <strong>Model Context Protocol (MCP)</strong> agents and <strong>Python</strong> into my pre-edit pipeline,
+          I compress days of technical wrangling into minutes, pouring 100% of my energy into aggressive pacing,
+          storytelling tension, and visceral sound design.
+        </p>
+      </div>
+
+      <!-- Interactive Speed/Impact Comparator -->
+      <div class="lab-comparator" aria-label="Workflow comparison">
+        <div class="comp-toggle" role="tablist" aria-label="Compare traditional editing vs MCP-accelerated lab">
+          <button type="button" class="comp-btn is-active" data-mode="mcp" role="tab" aria-selected="true">
+            ⚡ Leo's MCP-Accelerated Lab
+          </button>
+          <button type="button" class="comp-btn" data-mode="traditional" role="tab" aria-selected="false">
+            ⏳ Traditional Post Workflow
+          </button>
+        </div>
+        <div class="comp-bars" id="compBars">
+          <div class="comp-row">
+            <span class="comp-label">Decupage, Script &amp; Hook Mining</span>
+            <div class="comp-track"><div class="comp-fill" data-mcp="18" data-trad="65" style="width: 18%"></div></div>
+            <span class="comp-val" data-mcp-text="15% time · Agent-indexed" data-trad-text="65% time · Manual scrubbing">15% time · Agent-indexed</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-label">Pacing, Rhythm, Sound &amp; Drama</span>
+            <div class="comp-track"><div class="comp-fill comp-fill--highlight" data-mcp="85" data-trad="35" style="width: 85%"></div></div>
+            <span class="comp-val" data-mcp-text="85% focus · Pure creative craft" data-trad-text="35% focus · Rushed before deadline">85% focus · Pure creative craft</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Obsidian Lab Cards ("Life beyond the Lab" aesthetic) -->
+      <div class="lab-grid" id="labGrid">
+        <!-- Populated from projects.js -->
+      </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <div class="contact-panel">
-      <span class="contact-status"><span class="rec-dot"></span>Available for freelance &amp; remote work</span>
-      <h2>Let's tell your story.</h2>
-      <p>Open to freelance and remote editing work — reach out and let's talk about your project.</p>
-      <a class="contact-email" href="mailto:leonardo_lira@id.uff.br">Get in touch</a>
-      <div class="socials">
-        <a href="https://www.instagram.com/leopardyn/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.linkedin.com/in/leo-lira/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://x.com/leonardylira" target="_blank" rel="noopener">X</a>
-        <a href="mailto:leonardo_lira@id.uff.br" target="_blank" rel="noopener">E-mail</a>
+  <!-- STORY & INTERNATIONAL CREDENTIALS -->
+  <section class="about-section" id="about" aria-labelledby="aboutHeading">
+    <div class="section-shell">
+      <div class="about-grid">
+        <div class="about-story">
+          <span class="eyebrow">PROFILE // BRAZIL TO THE WORLD</span>
+          <h2 id="aboutHeading">Directed with Intent.<br>Forged in the Timeline.</h2>
+          <p class="about-lead">
+            I cut for visceral impact. Over the past <strong>8+ years</strong> (plus 2 earlier years in graphic design),
+            I've led post-production as an <strong>Editor-in-Chief</strong>, cut multi-brand paid social campaigns,
+            shaped feature documentaries, and turned dense technical subjects into high-retention visual stories.
+          </p>
+          <p>
+            Combining classic editorial instinct with <strong>MCP workflows and Python automation</strong>,
+            I help global tech startups, creators, and performance agencies ship sharper creatives faster,
+            knowing exactly where to cut so the audience never looks away.
+          </p>
+
+          <div class="about-cta-row">
+            <a href="resume.html" class="liquid-btn liquid-btn--sm">
+              <span>View Full Resume / CV</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <button type="button" class="ghost-btn ghost-btn--sm" id="openGallery">
+              <span>Photoshop Vault (2017 to 2019)</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="about-specs">
+          <dl class="spec-table">
+            <div class="spec-row">
+              <dt>Base &amp; Sync</dt>
+              <dd>
+                Rio de Janeiro, Brazil · <strong>UTC-3</strong>
+                <span class="live-clock" id="rioClock">Loading local time…</span>
+              </dd>
+            </div>
+            <div class="spec-row">
+              <dt>Experience</dt>
+              <dd>8+ Years Video Editing · Former Editor-in-Chief · 10 Yrs Visual Arts</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Technical Edge</dt>
+              <dd>MCP Agent Workflows · Programmatic Motion · Python</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Languages</dt>
+              <dd>English B2 (<strong>TOEFL ITP</strong>) &amp; Portuguese (Native)</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Formats</dt>
+              <dd>16:9 Long-Form Documentary / YouTube &amp; 9:16 Paid Social / Shorts</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGH-IMPACT INTERNATIONAL CONTACT / HIRE -->
+  <section class="contact-section" id="contact" aria-labelledby="contactHeading">
+    <div class="section-shell">
+      <div class="contact-panel">
+        <div class="contact-top-row">
+          <span class="contact-status">
+            <span class="rec-dot"></span>
+            AVAILABLE FOR GLOBAL FREELANCE, RETAINERS &amp; STUDIO ROSTERS
+          </span>
+          <span class="contact-tz">1 to 2h from US East (EST) · Full EU Overlap</span>
+        </div>
+
+        <h2 class="contact-title" id="contactHeading">
+          <span class="contact-title-line">READY FOR A CUT THAT</span>
+          <span class="contact-title-line">REFUSES TO BE IGNORED?</span>
+        </h2>
+
+        <p class="contact-copy" id="contactContextMsg">
+          Send a rough brief, raw drive link, or channel goal. I reply within 24 hours in English or Portuguese.
+        </p>
+
+        <div class="contact-actions">
+          <a class="liquid-btn" id="directMailBtn" href="mailto:leonardo_lira@id.uff.br?subject=Project%20Inquiry%3A%20Leo.Lyra%20Demo%20Reel">
+            <span>Start a Project</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="leonardo_lira@id.uff.br">
+            <span class="copy-email-addr">leonardo_lira@id.uff.br</span>
+            <span class="copy-email-tag" id="copyEmailStatus">Copy Email</span>
+          </button>
+        </div>
+
+        <div class="contact-footer-links">
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/leo-lira/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://www.instagram.com/leopardyn/" target="_blank" rel="noopener">Instagram ↗</a>
+            <a href="https://x.com/leonardylira" target="_blank" rel="noopener">X / Twitter ↗</a>
+            <a href="resume.html">Full Resume / CV ↗</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -391,49 +371,89 @@
 </main>
 
 <footer class="site-footer">
-  <span>© 2026 Leo. Lyra. All footage used with permission.</span>
-  <span>Edited in Brazil. Built for the world.</span>
+  <div class="section-shell footer-inner">
+    <span>© 2026 Leonardo Lira (Leo.Lyra). All footage edited with permission.</span>
+    <span>Engineered in Rio de Janeiro (UTC-3) · Cut for Global Audiences.</span>
+  </div>
 </footer>
 
-<!-- EARLY WORK GALLERY (modal, opened from About) -->
-<div class="gallery-modal" id="galleryModal" aria-hidden="true" role="dialog" aria-label="Early design work gallery">
+<!-- IN-PAGE DIRECTOR'S MONITOR / CINEMA PLAYER MODAL -->
+<div class="cinema-modal" id="cinemaModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cinemaTitle">
+  <div class="cinema-backdrop" id="cinemaBackdrop"></div>
+
+  <div class="cinema-dialog" id="cinemaDialog" data-aspect="16:9">
+    <div class="cinema-topbar">
+      <div class="cinema-hud">
+        <span class="rec-dot"></span>
+        <span class="cinema-hud-label" id="cinemaCounter">CUT 01 / 17</span>
+        <span class="cinema-aspect-pill" id="cinemaAspectBadge">16:9 CINEMA</span>
+      </div>
+      <div class="cinema-nav-btns">
+        <button type="button" class="cinema-nav-btn" id="cinemaPrev" aria-label="Previous video">← Prev</button>
+        <button type="button" class="cinema-nav-btn" id="cinemaNext" aria-label="Next video">Next →</button>
+        <button type="button" class="cinema-close-btn" id="cinemaClose" aria-label="Close video player">✕ ESC</button>
+      </div>
+    </div>
+
+    <div class="cinema-body">
+      <div class="cinema-stage-wrap">
+        <div class="cinema-stage" id="cinemaStage">
+          <!-- YouTube iframe injected on demand when opened, cleared on close -->
+        </div>
+      </div>
+
+      <aside class="cinema-info">
+        <div class="lineage-pills" id="cinemaLineage">
+          <span class="lineage-pill" id="cinemaFrom">Raw</span>
+          <span class="lineage-arrow">→</span>
+          <span class="lineage-pill lineage-pill--accent" id="cinemaTo">Cut</span>
+        </div>
+
+        <h3 class="cinema-title" id="cinemaTitle">Project Title</h3>
+        <p class="cinema-subtitle" id="cinemaSubtitle">Role &amp; Format</p>
+        <p class="cinema-summary" id="cinemaSummary"></p>
+
+        <div class="cinema-tools" id="cinemaTools"></div>
+
+        <div class="cinema-cta-stack">
+          <button type="button" class="liquid-btn liquid-btn--full" id="cinemaHireBtn">
+            <span>Hire Leo for a cut like this</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <a href="#" target="_blank" rel="noopener" class="cinema-ext-link" id="cinemaExtLink">
+            Open directly on YouTube ↗
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- EARLY DESIGN VAULT MODAL (FIXED CAPTIONS & ACCESSIBILITY) -->
+<div class="gallery-modal" id="galleryModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="galleryHeading">
   <div class="gallery-modal-backdrop" id="galleryBackdrop"></div>
   <div class="gallery-modal-panel">
     <button type="button" class="gallery-close" id="galleryClose" aria-label="Close gallery">✕</button>
 
     <div class="gallery-intro">
-      <span class="gallery-kicker">Before the cut — 2017–2019</span>
-      <h3>Early design work</h3>
-      <p>Two years in Photoshop before I ever touched a timeline — composition, color and
-        detail work that still shapes how I frame a shot today. All original artwork, no AI.</p>
+      <span class="eyebrow">BEFORE THE TIMELINE // 2017 TO 2019</span>
+      <h3 id="galleryHeading">Early Photoshop &amp; Visual Design Vault</h3>
+      <p>Two years compositing posters and science visuals in Photoshop before touching an NLE: framing, color contrast, and visual hierarchy that still drive every cut today. 100% handcrafted, pre-AI era.</p>
     </div>
 
     <div class="gallery-grid" id="galleryGrid">
-      <button type="button" class="gallery-item" data-full="images/early-work-modern.jpg" data-caption="Modern — editorial headline design over scientific source material">
-        <img src="images/thumbs/early-work-modern.jpg" alt="Bold editorial graphic headline 'Temperaturas batem recorde no oceano' over a stack of scientific paper excerpts, modern poster style" loading="lazy">
-      </button>
-      <button type="button" class="gallery-item" data-full="images/early-work-retrowave-collage.jpg" data-caption="Retrowave Collage — surrealist composite, ocean warming feature">
-        <img src="images/thumbs/early-work-retrowave-collage.jpg" alt="Surrealist retrowave collage of a sea turtle wearing a rose collar with a woman sunbathing on its shell, sunset gradient background" loading="lazy">
-      </button>
-      <button type="button" class="gallery-item" data-full="images/early-work-90s.jpg" data-caption="90's — retro poster design, ocean temperature feature">
-        <img src="images/thumbs/early-work-90s.jpg" alt="Retro 90s-style poster with a close-up dolphin photo and bold headline about record ocean temperatures" loading="lazy">
-      </button>
-      <button type="button" class="gallery-item" data-full="images/early-work-pop-art.jpg" data-caption="Pop Art — comic halftone treatment, climate science feature">
-        <img src="images/thumbs/early-work-pop-art.jpg" alt="Pop-art comic-style illustration with halftone texture depicting a global warming headline and a sea turtle" loading="lazy">
-      </button>
-      <button type="button" class="gallery-item gallery-item--tall" data-full="images/early-work-ynae.jpg" data-caption="Ynae — cyberpunk portrait collage, personal brand piece">
-        <img src="images/thumbs/early-work-ynae.jpg" alt="Cyberpunk-style portrait collage of a woman with rainbow eye makeup, mechanical face panels and Japanese typography" loading="lazy">
-      </button>
+      <!-- Populated cleanly from projects.js with corrected captions & alt texts -->
     </div>
   </div>
 
-  <div class="lightbox" id="lightbox">
-    <button type="button" class="lightbox-back" id="lightboxBack" aria-label="Back to gallery">← Back</button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full artwork preview">
+    <button type="button" class="lightbox-back" id="lightboxBack">← Back to Vault</button>
     <img id="lightboxImg" src="" alt="">
     <p class="lightbox-caption" id="lightboxCaption"></p>
   </div>
 </div>
 
-<script src="script.js"></script>
+<script src="projects.js?v=2.3" defer></script>
+<script src="script.js?v=2.3" defer></script>
 </body>
 </html>
