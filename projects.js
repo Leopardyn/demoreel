@@ -21,7 +21,7 @@ window.PORTFOLIO_DATA = {
 
   categories: [
     { id: 'all', label: 'All Cuts' },
-    { id: 'documentary', label: 'Documentary', previewId: 'hXjXUwRm4xw' },
+    { id: 'documentary', label: 'Documentary', previewId: 'hXjXUwRm4xw', customPreview: 'images/og-cover.jpg' },
     { id: 'ai', label: 'AI', previewId: 'tLcXGddLyVA' },
     { id: 'marketing', label: 'Paid Social & Ads', previewId: '1mKxiSJtHhI' },
     { id: 'scitech', label: 'Science & Tech', previewId: 'p4BT_vaoINE' },
@@ -34,6 +34,7 @@ window.PORTFOLIO_DATA = {
     {
       id: 'doc-showreel',
       ytId: 'hXjXUwRm4xw',
+      customThumb: 'images/og-cover.jpg',
       url: 'https://youtu.be/hXjXUwRm4xw',
       title: 'Documentary Demo Reel',
       subtitle: 'Flagship Showreel · Dramatic Pacing & Sound Design',

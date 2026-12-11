@@ -164,8 +164,9 @@
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-selected', String(cat.id === activeCategory));
 
-      if (cat.previewId) {
-        btn.dataset.preview = ytHqThumb(cat.previewId);
+      const previewSrc = cat.customPreview || (cat.previewId ? ytHqThumb(cat.previewId) : '');
+      if (previewSrc) {
+        btn.dataset.preview = previewSrc;
       }
 
       const labelText = cat.id === 'all' && activeAspect !== 'all'
@@ -191,7 +192,7 @@
         runTransition(syncAllFiltersAndGrid);
       });
 
-      if (cat.previewId) {
+      if (previewSrc) {
         btn.addEventListener('mouseenter', () => showFilterPreview(btn, cat.label));
         btn.addEventListener('mouseleave', hideFilterPreview);
       }
@@ -266,11 +267,13 @@
         .join('');
 
       const needsBlurBackdrop = project.aspect === '9:16' && !isVerticalOnly;
+      const thumbSrc = project.customThumb || ytMaxThumb(project.ytId);
+      const blurSrc = project.customThumb || ytHqThumb(project.ytId);
 
       card.innerHTML = `
         <div class="clip-media">
-          ${needsBlurBackdrop ? `<img class="clip-img-bg" src="${ytHqThumb(project.ytId)}" alt="" aria-hidden="true" loading="lazy">` : ''}
-          <img class="clip-img-main" src="${ytMaxThumb(project.ytId)}" alt="${project.alt}" loading="${idx < 4 ? 'eager' : 'lazy'}">
+          ${needsBlurBackdrop ? `<img class="clip-img-bg" src="${blurSrc}" alt="" aria-hidden="true" loading="lazy">` : ''}
+          <img class="clip-img-main" src="${thumbSrc}" alt="${project.alt}" loading="${idx < 4 ? 'eager' : 'lazy'}">
           <div class="clip-scrim"></div>
           <div class="clip-top-hud">
             <span class="card-lineage">
@@ -292,8 +295,10 @@
         </div>
       `;
 
-      const mainImg = card.querySelector('.clip-img-main');
-      wireSmartThumb(mainImg, project.ytId);
+      if (!project.customThumb) {
+        const mainImg = card.querySelector('.clip-img-main');
+        wireSmartThumb(mainImg, project.ytId);
+      }
 
       card.addEventListener('click', () => {
         openCinemaByIndex(idx, card);
